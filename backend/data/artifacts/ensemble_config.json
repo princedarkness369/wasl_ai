@@ -1,0 +1,57 @@
+{
+  "labels": [
+    "ALLERGY",
+    "ASSESSMENT",
+    "OBJECTIVE",
+    "PLAN",
+    "SUBJECTIVE"
+  ],
+  "weights": {
+    "pubmedbert_512": 0.3,
+    "roberta_512": 0.35,
+    "clinicalbert_512": 0.35
+  },
+  "model_dirs": {
+    "pubmedbert_512": "/content/drive/MyDrive/wasel/artifacts/clinical_ensemble_v4/pubmedbert_512",
+    "roberta_512": "/content/drive/MyDrive/wasel/artifacts/clinical_ensemble_v4/roberta_512",
+    "clinicalbert_512": "/content/drive/MyDrive/wasel/artifacts/clinical_ensemble_v4/clinicalbert_512"
+  },
+  "val_metrics": {
+    "accuracy": 0.8866,
+    "macro_f1": 0.7084,
+    "weighted_f1": 0.8677
+  },
+  "test_metrics": {
+    "accuracy": 0.8705,
+    "macro_f1": 0.6956,
+    "weighted_f1": 0.8619
+  },
+  "class_multipliers_5class": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "tuned_5class_test_metrics": {
+    "accuracy": 0.8705,
+    "macro_f1": 0.6956,
+    "weighted_f1": 0.8619
+  },
+  "labels_4class": [
+    "ALLERGY",
+    "ASSESSMENT_AND_PLAN",
+    "OBJECTIVE",
+    "SUBJECTIVE"
+  ],
+  "val_metrics_4class": {
+    "accuracy": 0.8969,
+    "macro_f1": 0.8052,
+    "weighted_f1": 0.8925
+  },
+  "test_metrics_4class": {
+    "accuracy": 0.8705,
+    "macro_f1": 0.7412,
+    "weighted_f1": 0.8716
+  }
+}

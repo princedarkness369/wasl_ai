@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "region": "Jordan (Amman / Irbid / Zarqa / Karak)",
+    "purpose": "Normalize Levantine/Jordanian colloquial expressions to standard clinical Arabic & English"
+  },
+  "mappings": [
+    {"dialect": "راسي بوجعني", "standard_ar": "صداع", "standard_en": "Headache"},
+    {"dialect": "راسي بنبض", "standard_ar": "صداع نابض", "standard_en": "Throbbing headache"},
+    {"dialect": "راسي بلف", "standard_ar": "دوار ودوخة", "standard_en": "Vertigo / Dizziness"},
+    {"dialect": "صدري بكتم", "standard_ar": "ضيق في التنفس", "standard_en": "Dyspnea"},
+    {"dialect": "نفسي مقطوع", "standard_ar": "ضيق تنفس حاد", "standard_en": "Shortness of breath"},
+    {"dialect": "صفير بالصدر", "standard_ar": "أزيز صدري", "standard_en": "Wheezing"},
+    {"dialect": "زوري بوجعني", "standard_ar": "ألم في الحلق / التهاب البلعوم", "standard_en": "Sore throat / Pharyngitis"},
+    {"dialect": "بلعومي بسكر", "standard_ar": "عسر بلع وألم حلق", "standard_en": "Odynophagia"},
+    {"dialect": "كحة ناشفة", "standard_ar": "سعال جاف", "standard_en": "Dry cough"},
+    {"dialect": "قحة ببلغم", "standard_ar": "سعال منتج للبلغم", "standard_en": "Productive cough"},
+    {"dialect": "سخونة", "standard_ar": "حمى وارتفاع حرارة", "standard_en": "Fever"},
+    {"dialect": "جسمي مولع", "standard_ar": "حمى شديدة", "standard_en": "High fever"},
+    {"dialect": "بردية ورجفة", "standard_ar": "قشعريرة", "standard_en": "Chills / Rigors"},
+    {"dialect": "بطني بمغصني", "standard_ar": "مغص وألم بطني", "standard_en": "Abdominal colic"},
+    {"dialect": "لعيان نفس", "standard_ar": "غثيان", "standard_en": "Nausea"},
+    {"dialect": "نفسي بتلعب", "standard_ar": "غثيان", "standard_en": "Nausea"},
+    {"dialect": "براجع", "standard_ar": "قيء / استفراغ", "standard_en": "Vomiting"},
+    {"dialect": "بطني ماشي", "standard_ar": "إسهال", "standard_en": "Diarrhea"},
+    {"dialect": "بطني يابس", "standard_ar": "إمساك", "standard_en": "Constipation"},
+    {"dialect": "حرقة بالمعدة", "standard_ar": "ارتجاع معدي مريئي / حرقة", "standard_en": "Heartburn / GERD"},
+    {"dialect": "ضغطي طالع", "standard_ar": "ارتفاع ضغط الدم", "standard_en": "Hypertension"},
+    {"dialect": "السكري طالع", "standard_ar": "ارتفاع سكر الدم", "standard_en": "Hyperglycemia"},
+    {"dialect": "عطشان دايما", "standard_ar": "عطاش (عطش متزايد)", "standard_en": "Polydipsia"},
+    {"dialect": "بروح عالحمام كثير", "standard_ar": "تعدد البيلات", "standard_en": "Polyuria"},
+    {"dialect": "مهدود حيلي", "standard_ar": "إرهاق ووهن عام", "standard_en": "Fatigue / Malaise"},
+    {"dialect": "هزلان", "standard_ar": "ضعف وإعياء عام", "standard_en": "Generalized weakness"},
+    {"dialect": "قلبي بدق بسرعة", "standard_ar": "خفقان القلب", "standard_en": "Palpitations"},
+    {"dialect": "نملان بأيدي", "standard_ar": "خدر وتنميل في الأطراف", "standard_en": "Paresthesia"},
+    {"dialect": "مفاصلي بتوجعني", "standard_ar": "ألم مفصلي", "standard_en": "Arthralgia"},
+    {"dialect": "ظهري من تحت بوجعني", "standard_ar": "ألم أسفل الظهر", "standard_en": "Low back pain"},
+    {"dialect": "حكة وطفح", "standard_ar": "طفح جلدي وحكة", "standard_en": "Pruritic rash"}
+  ]
+}

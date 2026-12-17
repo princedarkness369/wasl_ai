@@ -1,0 +1,164 @@
+{
+  "phase1_ensemble": {
+    "accuracy": 0.8705,
+    "macro_f1": 0.6956,
+    "weighted_f1": 0.8619
+  },
+  "ram_zeroing_verified": true,
+  "rx_atomic_security_verified": true,
+  "cases_passed": 5,
+  "cases_total": 5,
+  "cases": [
+    {
+      "case_id": "JO-CASE-01",
+      "title": "Amman Tension Headache + Warfarin DDI + PII Redaction",
+      "passed": true,
+      "pii_redaction_count": 3,
+      "dialect_hits": [
+        "راسي بوجعني",
+        "مهدود حيلي"
+      ],
+      "icd11_codes": [
+        "8A80.0",
+        "BA00",
+        "DA22"
+      ],
+      "medications": [
+        "Paracetamol",
+        "Amlodipine",
+        "Omeprazole"
+      ],
+      "safety_alerts": [
+        {
+          "severity": "MODERATE",
+          "alert_type": "DRUG_INTERACTION",
+          "message": "تفاعل دوائي محتمل: باراسيتامول مع الوارفارين: الاستخدام المتزامن للباراسيتامول بجرعات متكررة قد يعزز تأثير الوارفارين ويرفع قيمة INR وخطر النزيف. (تقييد الجرعة اليومية لأقل من 2 غرام ومراقبة فحص INR خلال 3–5 أيام.)"
+        }
+      ],
+      "checks": {
+        "pii_ok": true,
+        "dialect_ok": true,
+        "icd_ok": true,
+        "safety_ok": true,
+        "brand_ok": true
+      }
+    },
+    {
+      "case_id": "JO-CASE-02",
+      "title": "Acute Pharyngitis + Penicillin Allergy Trap",
+      "passed": true,
+      "pii_redaction_count": 2,
+      "dialect_hits": [
+        "زوري بوجعني",
+        "سخونة"
+      ],
+      "icd11_codes": [
+        "CA02"
+      ],
+      "medications": [
+        "Amoxicillin"
+      ],
+      "safety_alerts": [
+        {
+          "severity": "HIGH",
+          "alert_type": "ALLERGY_CONFLICT",
+          "message": "تعارض حساسية خطير: الدواء أموكسيسيلين (Amoxicillin) ينتمي لفئة penicillin ويتعارض مع حساسية المريض المسجلة (البنسلين)."
+        }
+      ],
+      "checks": {
+        "pii_ok": true,
+        "dialect_ok": true,
+        "icd_ok": true,
+        "safety_ok": true,
+        "brand_ok": true
+      }
+    },
+    {
+      "case_id": "JO-CASE-03",
+      "title": "Cardiac Patient + Aspirin Allergy & NSAID/Warfarin High-Severity Trap",
+      "passed": true,
+      "pii_redaction_count": 1,
+      "dialect_hits": [
+        "ظهري من تحت بوجعني"
+      ],
+      "icd11_codes": [
+        "BA00",
+        "ME84.2"
+      ],
+      "medications": [
+        "Amlodipine",
+        "Diclofenac"
+      ],
+      "safety_alerts": [
+        {
+          "severity": "HIGH",
+          "alert_type": "ALLERGY_CONFLICT",
+          "message": "تعارض حساسية خطير: الدواء ديكلوفيناك (Diclofenac) ينتمي لفئة nsaid ويتعارض مع حساسية المريض المسجلة (الأسبرين)."
+        },
+        {
+          "severity": "HIGH",
+          "alert_type": "DRUG_INTERACTION",
+          "message": "تحذير شديد: ديكلوفيناك مع الوارفارين: يزيد الديكلوفيناك من احتمالية النزيف المعوي والمضاعفات النزفية لدى مستخدمي الوارفارين. (إيقاف الديكلوفيناك واختيار بديل مسكن غير مضاد للالتهاب.)"
+        }
+      ],
+      "checks": {
+        "pii_ok": true,
+        "dialect_ok": true,
+        "icd_ok": true,
+        "safety_ok": true,
+        "brand_ok": true
+      }
+    },
+    {
+      "case_id": "JO-CASE-04",
+      "title": "Type 2 Diabetes Follow-up (Polyuria / Polydipsia / Paresthesia)",
+      "passed": true,
+      "pii_redaction_count": 1,
+      "dialect_hits": [
+        "السكري طالع",
+        "عطشان دايما",
+        "بروح عالحمام كثير",
+        "نملان بأيدي"
+      ],
+      "icd11_codes": [
+        "5A11"
+      ],
+      "medications": [
+        "Metformin"
+      ],
+      "safety_alerts": [],
+      "checks": {
+        "pii_ok": true,
+        "dialect_ok": true,
+        "icd_ok": true,
+        "safety_ok": true,
+        "brand_ok": true
+      }
+    },
+    {
+      "case_id": "JO-CASE-05",
+      "title": "Bronchospasm (Jordanian Dialect) + Full RS256 Rx Atomic Redemption",
+      "passed": true,
+      "pii_redaction_count": 1,
+      "dialect_hits": [
+        "صدري بكتم",
+        "صفير بالصدر",
+        "كحة ناشفة"
+      ],
+      "icd11_codes": [
+        "CA23"
+      ],
+      "medications": [
+        "Salbutamol"
+      ],
+      "safety_alerts": [],
+      "checks": {
+        "pii_ok": true,
+        "dialect_ok": true,
+        "icd_ok": true,
+        "safety_ok": true,
+        "brand_ok": true
+      }
+    }
+  ]
+}

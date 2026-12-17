@@ -1,0 +1,361 @@
+{
+  "metadata": {
+    "source": "JFDA Rational Drug List & WHO Essential Medicines List (Jordan Primary Care)",
+    "version": "2026.1"
+  },
+  "medications": [
+    {
+      "generic": "Paracetamol",
+      "arabic": "باراسيتامول",
+      "brands_jo": ["Panadol", "Revanin", "Adol", "Panda", "بانادول", "ريفانين"],
+      "aliases": ["acetaminophen", "اسيتامينوفين"],
+      "drug_class": "analgesic_antipyretic",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["500 mg", "1000 mg"],
+      "max_daily_mg": 3000,
+      "route": "oral"
+    },
+    {
+      "generic": "Amoxicillin",
+      "arabic": "أموكسيسيلين",
+      "brands_jo": ["Amoxil", "Julphamox", "أموكسيل", "جلفاموكس"],
+      "aliases": ["amoxycillin", "اموكسيسيلين"],
+      "drug_class": "penicillin",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["500 mg", "1000 mg"],
+      "max_daily_mg": 3000,
+      "route": "oral"
+    },
+    {
+      "generic": "Amoxicillin-Clavulanate",
+      "arabic": "أموكسيسيلين كلافولانات",
+      "brands_jo": ["Augmentin", "Amoclan", "Curam", "أوغمنتين", "أموكـلان"],
+      "aliases": ["co-amoxiclav", "اوجمنتين"],
+      "drug_class": "penicillin",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["625 mg", "1000 mg"],
+      "max_daily_mg": 2000,
+      "route": "oral"
+    },
+    {
+      "generic": "Azithromycin",
+      "arabic": "أزيثروميسين",
+      "brands_jo": ["Zithromax", "Azomax", "Zisrocin", "زيثروماكس", "أزوماكس"],
+      "aliases": ["ازيثروميسين"],
+      "drug_class": "macrolide",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["250 mg", "500 mg"],
+      "max_daily_mg": 500,
+      "route": "oral"
+    },
+    {
+      "generic": "Cefuroxime",
+      "arabic": "سيفوروكسيم",
+      "brands_jo": ["Zinnat", "زينات"],
+      "aliases": ["سيفوروكسيم"],
+      "drug_class": "cephalosporin",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["250 mg", "500 mg"],
+      "max_daily_mg": 1000,
+      "route": "oral"
+    },
+    {
+      "generic": "Ciprofloxacin",
+      "arabic": "سيبروفلوكساسين",
+      "brands_jo": ["Ciprobay", "Cipro", "سيبروفار", "سيبروباي"],
+      "aliases": ["سيبروفلوكساسين"],
+      "drug_class": "fluoroquinolone",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["250 mg", "500 mg", "750 mg"],
+      "max_daily_mg": 1500,
+      "route": "oral"
+    },
+    {
+      "generic": "Metformin",
+      "arabic": "ميتفورمين",
+      "brands_jo": ["Glucophage", "Diaformin", "غلوكوفاج", "ديافورمين"],
+      "aliases": ["ميتفورمين"],
+      "drug_class": "biguanide",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["500 mg", "850 mg", "1000 mg"],
+      "max_daily_mg": 2550,
+      "route": "oral"
+    },
+    {
+      "generic": "Amlodipine",
+      "arabic": "أملوديبين",
+      "brands_jo": ["Norvasc", "Amlocard", "نورفاسك", "أملوكارد"],
+      "aliases": ["املوديبين"],
+      "drug_class": "ccb",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["5 mg", "10 mg"],
+      "max_daily_mg": 10,
+      "route": "oral"
+    },
+    {
+      "generic": "Lisinopril",
+      "arabic": "ليسينوبريل",
+      "brands_jo": ["Zestril", "زيستريل"],
+      "aliases": ["ليسينوبريل"],
+      "drug_class": "ace_inhibitor",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["5 mg", "10 mg", "20 mg"],
+      "max_daily_mg": 40,
+      "route": "oral"
+    },
+    {
+      "generic": "Bisoprolol",
+      "arabic": "بيسوبرولول",
+      "brands_jo": ["Concor", "كونكور"],
+      "aliases": ["بيسوبرولول"],
+      "drug_class": "beta_blocker",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["2.5 mg", "5 mg", "10 mg"],
+      "max_daily_mg": 20,
+      "route": "oral"
+    },
+    {
+      "generic": "Atorvastatin",
+      "arabic": "أتورفاستاتين",
+      "brands_jo": ["Lipitor", "Torvacard", "ليبيتور", "تورفاكارد"],
+      "aliases": ["اتورفاستاتين"],
+      "drug_class": "statin",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["10 mg", "20 mg", "40 mg"],
+      "max_daily_mg": 80,
+      "route": "oral"
+    },
+    {
+      "generic": "Simvastatin",
+      "arabic": "سيمفاستاتين",
+      "brands_jo": ["Zocor", "زوكور"],
+      "aliases": ["سيمفاستاتين"],
+      "drug_class": "statin",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["10 mg", "20 mg", "40 mg"],
+      "max_daily_mg": 40,
+      "route": "oral"
+    },
+    {
+      "generic": "Ibuprofen",
+      "arabic": "أيبوبروفين",
+      "brands_jo": ["Brufen", "Advil", "بروفين", "أدفيل"],
+      "aliases": ["ايبوبروفين"],
+      "drug_class": "nsaid",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["200 mg", "400 mg", "600 mg"],
+      "max_daily_mg": 2400,
+      "route": "oral"
+    },
+    {
+      "generic": "Diclofenac",
+      "arabic": "ديكلوفيناك",
+      "brands_jo": ["Voltaren", "Cataflam", "فولتارين", "كاتافلام", "ديكلوفيناك جيل"],
+      "aliases": ["ديكلوفيناك"],
+      "drug_class": "nsaid",
+      "who_eml": false,
+      "jfda_registered": true,
+      "standard_doses": ["50 mg", "75 mg", "1% gel"],
+      "max_daily_mg": 150,
+      "route": "oral/topical"
+    },
+    {
+      "generic": "Acetylsalicylic acid",
+      "arabic": "أسبرين",
+      "brands_jo": ["Aspirin", "Cardiprin", "أسبرين", "جوسبرين"],
+      "aliases": ["aspirin", "اسبرين"],
+      "drug_class": "nsaid_antiplatelet",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["81 mg", "100 mg", "300 mg"],
+      "max_daily_mg": 4000,
+      "route": "oral"
+    },
+    {
+      "generic": "Warfarin",
+      "arabic": "وارفارين",
+      "brands_jo": ["Coumadin", "كومادين", "ماريفان"],
+      "aliases": ["وارفرين", "وارفارين"],
+      "drug_class": "anticoagulant",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["1 mg", "2.5 mg", "5 mg"],
+      "max_daily_mg": 10,
+      "route": "oral"
+    },
+    {
+      "generic": "Clopidogrel",
+      "arabic": "كلوبيدوغريل",
+      "brands_jo": ["Plavix", "بلافيكس"],
+      "aliases": ["كلوبيدوجريل"],
+      "drug_class": "antiplatelet",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["75 mg"],
+      "max_daily_mg": 75,
+      "route": "oral"
+    },
+    {
+      "generic": "Omeprazole",
+      "arabic": "أوميبرازول",
+      "brands_jo": ["Losec", "Omez", "لوسيك", "أوميز"],
+      "aliases": ["اوميبرازول"],
+      "drug_class": "ppi",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["20 mg", "40 mg"],
+      "max_daily_mg": 80,
+      "route": "oral"
+    },
+    {
+      "generic": "Esomeprazole",
+      "arabic": "إيزوميبرازول",
+      "brands_jo": ["Nexium", "نيكسيوم"],
+      "aliases": ["ايزوميبرازول"],
+      "drug_class": "ppi",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["20 mg", "40 mg"],
+      "max_daily_mg": 80,
+      "route": "oral"
+    },
+    {
+      "generic": "Salbutamol",
+      "arabic": "سالبوتامول",
+      "brands_jo": ["Ventolin", "فنتولين"],
+      "aliases": ["albuterol", "سالبوتامول"],
+      "drug_class": "saba_bronchodilator",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["100 mcg/puff", "2 mg"],
+      "max_daily_mg": 32,
+      "route": "inhaled"
+    },
+    {
+      "generic": "Furosemide",
+      "arabic": "فوروسيميد",
+      "brands_jo": ["Lasix", "لازيكس"],
+      "aliases": ["فورسيميد"],
+      "drug_class": "loop_diuretic",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["20 mg", "40 mg"],
+      "max_daily_mg": 160,
+      "route": "oral"
+    },
+    {
+      "generic": "Spironolactone",
+      "arabic": "سبيرونولاكتون",
+      "brands_jo": ["Aldactone", "ألداكتون"],
+      "aliases": ["سبيرونولاكتون"],
+      "drug_class": "potassium_sparing_diuretic",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["25 mg", "50 mg"],
+      "max_daily_mg": 200,
+      "route": "oral"
+    },
+    {
+      "generic": "Sulfamethoxazole-Trimethoprim",
+      "arabic": "تريميثوبريم سلفاميثوكسازول",
+      "brands_jo": ["Bactrim", "Septrin", "باكتريم", "سبترين"],
+      "aliases": ["co-trimoxazole", "سلفا"],
+      "drug_class": "sulfonamide",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["800/160 mg", "400/80 mg"],
+      "max_daily_mg": 1920,
+      "route": "oral"
+    },
+    {
+      "generic": "Loratadine",
+      "arabic": "لوراتادين",
+      "brands_jo": ["Claritine", "كلاريتين"],
+      "aliases": ["لوراتادين"],
+      "drug_class": "antihistamine",
+      "who_eml": true,
+      "jfda_registered": true,
+      "standard_doses": ["10 mg"],
+      "max_daily_mg": 10,
+      "route": "oral"
+    }
+  ],
+  "interactions": [
+    {
+      "drugs": ["Paracetamol", "Warfarin"],
+      "severity": "moderate",
+      "title_ar": "تفاعل دوائي محتمل: باراسيتامول مع الوارفارين",
+      "description_ar": "الاستخدام المتزامن للباراسيتامول بجرعات متكررة قد يعزز تأثير الوارفارين ويرفع قيمة INR وخطر النزيف.",
+      "recommendation_ar": "تقييد الجرعة اليومية لأقل من 2 غرام ومراقبة فحص INR خلال 3–5 أيام."
+    },
+    {
+      "drugs": ["Ibuprofen", "Warfarin"],
+      "severity": "high",
+      "title_ar": "تحذير شديد: أيبوبروفين مع الوارفارين",
+      "description_ar": "مضادات الالتهاب غير الستيرويدية مع الوارفارين ترفع خطر النزيف الهضمي الحاد بشكل كبير.",
+      "recommendation_ar": "تجنب الجمع بينهما واستبدال المسكن ببديل آمن أو إضافة مثبط مضخة البروتون عند الضرورة القصوى."
+    },
+    {
+      "drugs": ["Diclofenac", "Warfarin"],
+      "severity": "high",
+      "title_ar": "تحذير شديد: ديكلوفيناك مع الوارفارين",
+      "description_ar": "يزيد الديكلوفيناك من احتمالية النزيف المعوي والمضاعفات النزفية لدى مستخدمي الوارفارين.",
+      "recommendation_ar": "إيقاف الديكلوفيناك واختيار بديل مسكن غير مضاد للالتهاب."
+    },
+    {
+      "drugs": ["Acetylsalicylic acid", "Warfarin"],
+      "severity": "high",
+      "title_ar": "تحذير شديد: الأسبرين مع الوارفارين",
+      "description_ar": "الجمع بين الأسبرين والوارفارين يضاعف خطر النزيف الداخلي والهضمي.",
+      "recommendation_ar": "تأكيد الاستطباب القلبي التخصصي مع مراقبة لصيقة لعلامات النزيف وINR."
+    },
+    {
+      "drugs": ["Omeprazole", "Clopidogrel"],
+      "severity": "moderate",
+      "title_ar": "تفاعل دوائي: أوميبرازول يقلل فعالية كلوبيدوغريل",
+      "description_ar": "يثبط الأوميبرازول إنزيم CYP2C19 مما يقلل تفعيل كلوبيدوغريل ويزيد خطر الجلطات.",
+      "recommendation_ar": "استبدال أوميبرازول بـ بانتوبرازول أو فاموتيدين."
+    },
+    {
+      "drugs": ["Lisinopril", "Spironolactone"],
+      "severity": "moderate",
+      "title_ar": "تفاعل دوائي: خطر فرط بوتاسيوم الدم",
+      "description_ar": "الجمع بين مثبطات ACE ومدرات البول الحافظة للبوتاسيوم قد يسبب ارتفاعاً خطيراً في بوتاسيوم الدم.",
+      "recommendation_ar": "فحص مستوى البوتاسيوم ووظائف الكلية خلال أسبوع من بدء العلاج."
+    },
+    {
+      "drugs": ["Amlodipine", "Simvastatin"],
+      "severity": "moderate",
+      "title_ar": "تفاعل دوائي: أملوديبين مع سيمفاستاتين",
+      "description_ar": "يرفع الأملوديبين تركيز السيمفاستاتين في الدم مما يزيد خطر اعتلال العضلات.",
+      "recommendation_ar": "ألا تتجاوز جرعة سيمفاستاتين 20 ملغ يومياً أو التحويل إلى أتورفاستاتين."
+    },
+    {
+      "drugs": ["Azithromycin", "Ciprofloxacin"],
+      "severity": "moderate",
+      "title_ar": "تفاعل دوائي: خطر إطالة فترة QT",
+      "description_ar": "الاستخدام المتزامن لماكروليد وفلوروكينولون يزيد خطر اضطراب نظم القلب.",
+      "recommendation_ar": "الاكتفاء بمضاد حيوي واحد مناسب للحالة السريرية."
+    }
+  ],
+  "allergy_classes": {
+    "penicillin": ["بنسلين", "البنسلين", "penicillin", "amoxicillin", "augmentin", "أموكسيسيلين"],
+    "cephalosporin": ["سيفالوسبورين", "cephalosporin"],
+    "nsaid": ["أسبرين", "الأسبرين", "aspirin", "nsaid", "بروفين", "ibuprofen", "diclofenac", "فولتارين"],
+    "nsaid_antiplatelet": ["أسبرين", "الأسبرين", "aspirin", "nsaid"],
+    "sulfonamide": ["سلفا", "السلفا", "sulfa", "sulfamethoxazole", "bactrim"]
+  }
+}

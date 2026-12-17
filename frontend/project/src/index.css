@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --c-bg: 238 242 247;       /* #eef2f7 soft clinical cool-slate canvas */
+    --c-card: 248 250 252;     /* #f8fafc low-glare off-white card surface */
+    --c-card-alt: 229 235 243; /* #e5ebf3 input / nested surface */
+    --c-border: 203 213 225;   /* #cbd5e1 crisp subtle divider */
+    --c-text: 15 23 42;        /* #0f172a high-contrast slate ink */
+    --c-muted: 71 85 105;      /* #475569 secondary text */
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --c-bg: 11 17 30;          /* #0b111e low-glare clinical dark canvas */
+    --c-card: 17 24 39;        /* #111827 elevated dark card surface */
+    --c-card-alt: 15 23 42;    /* #0f172a nested dark input surface */
+    --c-border: 30 41 59;      /* #1e293b slate border */
+    --c-text: 241 245 249;     /* #f1f5f9 off-white readable text */
+    --c-muted: 148 163 184;    /* #94a3b8 muted slate text */
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans transition-colors duration-200;
+  }
+
+  ::selection {
+    @apply bg-teal-500/30 text-ink;
+  }
+}
+
+@layer utilities {
+  .num {
+    @apply font-sans;
+    font-feature-settings: 'tnum';
+    direction: ltr;
+    unicode-bidi: embed;
+  }
+}

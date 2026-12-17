@@ -1,0 +1,22 @@
+# Environment & Secrets
+.env
+.env.local
+backend/.env
+frontend/project/.env
+backend/keys/*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Vite
+node_modules/
+dist/
+*.local
+
+# OS / Editor
+.DS_Store
+Thumbs.db
