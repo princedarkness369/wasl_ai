@@ -55,12 +55,22 @@ export default function App() {
     setWorkspaceError(null);
     try {
       if (auth.user.role === 'doctor') {
-        const [pts, consults] = await Promise.all([
+        const [pts, consults, doctorRxs] = await Promise.all([
           api.listPatients(auth.access_token),
           api.listConsultations({}, auth.access_token),
+          api.listDoctorPrescriptions(auth.user.id, auth.access_token),
         ]);
         setPatients(pts);
         setConsultations(consults);
+        setIssuedPrescriptions((prev) => {
+          const codeById = new Map(prev.map((rx) => [rx.prescription_id, rx.dispense_code]));
+          return doctorRxs.map((rx) => {
+            const localCode = codeById.get(rx.prescription_id);
+            return localCode && localCode !== '******'
+              ? { ...rx, dispense_code: localCode }
+              : rx;
+          });
+        });
         if (pts[0]) setSelectedPatientId((prev) => prev ?? pts[0].patient_id);
         if (consults[0]) setActiveConsultationId((prev) => prev ?? consults[0].consultation_id);
       }
@@ -102,6 +112,14 @@ export default function App() {
     setIssuedPrescriptions([]);
     setPage('dashboard');
     window.history.replaceState(null, '', '/');
+  };
+
+  const handleSelectConsultation = (consultationId: string) => {
+    setActiveConsultationId(consultationId);
+    const matched = consultations.find((c) => c.consultation_id === consultationId);
+    if (matched?.prescription_id) {
+      setActivePrescriptionId(matched.prescription_id);
+    }
   };
 
   const handleAnalysisComplete = (result: AnalyzePipelineResponse) => {
@@ -168,7 +186,7 @@ export default function App() {
             <Dashboard
               user={session.user}
               consultations={consultations}
-              onSelectConsultation={setActiveConsultationId}
+              onSelectConsultation={handleSelectConsultation}
               onNavigate={navigate}
             />
           )}

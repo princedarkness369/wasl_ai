@@ -58,6 +58,13 @@ export function DigitalPrescription({
   }
 
   const copyDispenseCode = async () => {
+    if (active.dispense_code === '******') {
+      setToast({
+        message: '6-digit code is only visible right after issue (hashed in database). Use the QR token.',
+        tone: 'error',
+      });
+      return;
+    }
     try {
       await navigator.clipboard.writeText(active.dispense_code);
       setCopiedCode(true);

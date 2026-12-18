@@ -570,7 +570,7 @@ def redeem_prescription_atomic(
         row = db.execute(
             text(
                 "SELECT success, message, dispensed_timestamp "
-                "FROM dispense_prescription_atomic(:rx_id, :pharm_id)"
+                "FROM dispense_prescription_atomic(CAST(:rx_id AS UUID), CAST(:pharm_id AS UUID))"
             ),
             {"rx_id": str(rx.prescription_id), "pharm_id": str(pharmacist_id)},
         ).fetchone()

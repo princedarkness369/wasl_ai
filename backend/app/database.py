@@ -29,7 +29,7 @@ from sqlalchemy.dialects.postgresql import INET, JSONB
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, declarative_base, relationship, sessionmaker
 
-from app.config import settings
+from app.config import normalize_database_url, settings
 
 logger = logging.getLogger("wasl.database")
 
@@ -284,7 +284,7 @@ class AuditLogModel(Base):
 
 
 def build_engine(database_url: str | None = None) -> Engine:
-    url = database_url or settings.database_url
+    url = normalize_database_url(database_url or settings.database_url)
     connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
     return create_engine(url, pool_pre_ping=True, future=True, connect_args=connect_args)
 
@@ -326,13 +326,18 @@ def check_db_connection() -> bool:
 
 
 def init_db(seed: bool | None = None) -> bool:
-    """Verify/create tables and seed JFDA formulary + demo clinic records if empty."""
+    """Verify/create tables (running db/schema.sql on fresh PostgreSQL) and seed demo data."""
     try:
         insp = inspect(engine)
         existing_tables = set(insp.get_table_names())
         if settings.auto_create_tables and "clinics" not in existing_tables:
-            # SQLite or fresh DB without schema.sql applied yet
-            Base.metadata.create_all(bind=engine)
+            schema_sql_path = settings.artifacts_dir.parent.parent / "db" / "schema.sql"
+            if engine.dialect.name == "postgresql" and schema_sql_path.exists():
+                raw_sql = schema_sql_path.read_text(encoding="utf-8")
+                with engine.begin() as conn:
+                    conn.exec_driver_sql(raw_sql)
+            else:
+                Base.metadata.create_all(bind=engine)
         should_seed = settings.seed_demo_data if seed is None else seed
         if should_seed:
             with SessionLocal() as db:

@@ -17,6 +17,16 @@ def _resolve_path(raw: str) -> Path:
     return p if p.is_absolute() else (BASE_DIR / p)
 
 
+def normalize_database_url(raw_url: str) -> str:
+    """Normalize Fly.io / Heroku postgres:// URLs for SQLAlchemy 2.0 + psycopg2."""
+    url = raw_url.strip()
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg2://" + url[len("postgres://") :]
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg2://" + url[len("postgresql://") :]
+    return url
+
+
 @dataclass(frozen=True)
 class Settings:
     app_name: str = os.getenv("APP_NAME", "Wasl AI")
@@ -26,10 +36,12 @@ class Settings:
 
     cors_origins_raw: str = os.getenv("CORS_ORIGINS", "*")
 
-    # PostgreSQL database created in pgAdmin ("wasel")
-    database_url: str = os.getenv(
-        "DATABASE_URL",
-        "postgresql+psycopg2://postgres:postgres@localhost:5432/wasel",
+    # PostgreSQL database created in pgAdmin ("wasel") or Fly.io Postgres
+    database_url: str = normalize_database_url(
+        os.getenv(
+            "DATABASE_URL",
+            "postgresql+psycopg2://postgres:postgres@localhost:5432/wasel",
+        )
     )
     auto_create_tables: bool = os.getenv("AUTO_CREATE_TABLES", "true").lower() == "true"
     seed_demo_data: bool = os.getenv("SEED_DEMO_DATA", "true").lower() == "true"

@@ -14,9 +14,13 @@ import type {
   VerifyRxResponse,
 } from '@/types';
 
+const rawApiBase = import.meta.env.VITE_API_BASE_URL as string | undefined;
 const API_BASE =
-  (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ||
-  'http://localhost:8000';
+  rawApiBase !== undefined
+    ? rawApiBase.replace(/\/$/, '')
+    : import.meta.env.PROD
+      ? ''
+      : 'http://localhost:8000';
 
 const SESSION_STORAGE_KEY = 'wasl_auth_session_v1';
 
@@ -260,6 +264,9 @@ export const api = {
       { method: 'POST', body: JSON.stringify(payload) },
       token
     ),
+
+  listDoctorPrescriptions: (doctorId: string, token?: string | null) =>
+    request<IssuedPrescription[]>(`/api/v1/rx/by-doctor/${doctorId}`, {}, token),
 
   listPatientPrescriptions: (patientId: string, token?: string | null) =>
     request<PatientPrescription[]>(`/api/v1/rx/by-patient/${patientId}`, {}, token),

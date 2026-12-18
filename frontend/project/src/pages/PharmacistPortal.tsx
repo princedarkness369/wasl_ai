@@ -32,9 +32,24 @@ export function PharmacistPortal({ user, token }: PharmacistPortalProps) {
   const [verified, setVerified] = useState<VerifyRxResponse | null>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
 
+  const extractJwtToken = (raw: string): string | undefined => {
+    const trimmed = raw.trim();
+    if (!trimmed) return undefined;
+    if (trimmed.startsWith('{')) {
+      try {
+        const parsed = JSON.parse(trimmed) as { jwt?: string };
+        if (parsed.jwt) return parsed.jwt.trim();
+      } catch {
+        // fall through with raw string
+      }
+    }
+    return trimmed;
+  };
+
   const handleVerify = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!dispenseCode.trim() && !jwtToken.trim()) {
+    const cleanedJwt = extractJwtToken(jwtToken);
+    if (!dispenseCode.trim() && !cleanedJwt) {
       setToast({ message: t('verifyRxSub'), tone: 'error' });
       return;
     }
@@ -44,7 +59,7 @@ export function PharmacistPortal({ user, token }: PharmacistPortalProps) {
       const res = await api.verifyPrescription(
         {
           dispense_code: dispenseCode.trim() || undefined,
-          jwt_token: jwtToken.trim() || undefined,
+          jwt_token: cleanedJwt,
         },
         token
       );
@@ -73,7 +88,7 @@ export function PharmacistPortal({ user, token }: PharmacistPortalProps) {
           pharmacist_id: user.id,
           prescription_id: verified.prescription_id,
           dispense_code: dispenseCode.trim() || undefined,
-          jwt_token: jwtToken.trim() || undefined,
+          jwt_token: extractJwtToken(jwtToken),
         },
         token
       );

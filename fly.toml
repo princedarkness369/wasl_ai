@@ -1,0 +1,35 @@
+app = "wasl-ai"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  APP_NAME = "Wasl AI"
+  APP_ENV = "production"
+  HOST = "0.0.0.0"
+  PORT = "8080"
+  AUTO_CREATE_TABLES = "true"
+  SEED_DEMO_DATA = "true"
+  GEMINI_MODEL = "gemini-2.5-flash"
+  WHISPER_MODEL = "whisper-large-v3"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/health"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

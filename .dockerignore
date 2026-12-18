@@ -1,0 +1,12 @@
+.git
+.gitignore
+**/.env
+backend/.env
+frontend/project/.env
+backend/keys/*.pem
+backend/**/__pycache__
+frontend/project/node_modules
+frontend/project/dist
+*.pyc
+.DS_Store
+Thumbs.db

@@ -20,6 +20,7 @@ os.environ["RX_PUBLIC_KEY_PATH"] = f"{_TMP_DIR.name}/rx_public.pem"
 
 from fastapi.testclient import TestClient  # noqa: E402
 
+from app.config import normalize_database_url  # noqa: E402
 from app.database import (  # noqa: E402
     DEMO_DOCTOR_ID,
     DEMO_PATIENT_2_ID,
@@ -44,6 +45,10 @@ class TestWaslBackend(unittest.TestCase):
         _TMP_DIR.cleanup()
 
     def test_01_health_and_three_role_auth(self) -> None:
+        self.assertEqual(
+            normalize_database_url("postgres://user:pass@host:5432/wasel"),
+            "postgresql+psycopg2://user:pass@host:5432/wasel",
+        )
         resp = self.client.get("/health")
         self.assertEqual(resp.status_code, 200)
         body = resp.json()
@@ -241,6 +246,10 @@ class TestWaslBackend(unittest.TestCase):
         voice_resp = self.client.get(f"/api/v1/rx/{rx_id}/voice-guidance?format=text")
         self.assertEqual(voice_resp.status_code, 200)
         self.assertIn("Salbutamol", voice_resp.json()["script_ar"])
+
+        doc_rx_resp = self.client.get(f"/api/v1/rx/by-doctor/{DEMO_DOCTOR_ID}")
+        self.assertEqual(doc_rx_resp.status_code, 200)
+        self.assertTrue(any(r["prescription_id"] == rx_id for r in doc_rx_resp.json()))
 
         redeem_1 = self.client.post(
             "/api/v1/rx/redeem",

@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import uuid
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Any
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import desc, func, or_
 from sqlalchemy.orm import Session
 
@@ -978,6 +982,56 @@ def get_rx_public_key() -> dict[str, str]:
     return {"algorithm": "RS256", "public_key_pem": pub_pem.decode("utf-8")}
 
 
+@app.get("/api/v1/rx/by-doctor/{doctor_id}", response_model=list[IssueRxResponse], tags=["Phase 4: Digital Rx & Pharmacy"])
+def list_doctor_prescriptions(doctor_id: str, db: Session = Depends(get_db)) -> list[IssueRxResponse]:
+    did = _parse_uuid(doctor_id, "doctor_id")
+    rows = (
+        db.query(PrescriptionModel)
+        .filter(PrescriptionModel.doctor_id == did)
+        .order_by(PrescriptionModel.created_at.desc())
+        .all()
+    )
+    from app.security_rx import _items_from_models
+
+    result: list[IssueRxResponse] = []
+    for r in rows:
+        payload = {
+            "iss": "wasl-ai-jordan",
+            "sub": str(r.patient_id),
+            "jti": r.jwt_jti,
+            "rx_id": str(r.prescription_id),
+            "consultation_id": str(r.consultation_id),
+            "doctor_id": str(r.doctor_id),
+            "iat": int(r.created_at.timestamp()),
+            "exp": int(r.expires_at.timestamp()),
+        }
+        token = key_manager.sign_rs256(payload)
+        qr_payload = json.dumps({"prescription_id": str(r.prescription_id), "jwt": token}, ensure_ascii=False)
+        alerts = [
+            SafetyWarning(severity=a.severity, alert_type=a.alert_type, message=a.message)  # type: ignore[arg-type]
+            for a in (r.consultation.alerts if r.consultation else [])
+        ]
+        result.append(
+            IssueRxResponse(
+                prescription_id=str(r.prescription_id),
+                consultation_id=str(r.consultation_id),
+                jwt_jti=r.jwt_jti,
+                dispense_code="******",
+                jwt_token=token,
+                qr_payload=qr_payload,
+                status=r.status,  # type: ignore[arg-type]
+                delivery_channel=r.delivery_channel,  # type: ignore[arg-type]
+                delivery_status=r.delivery_status,
+                arabic_patient_summary=r.arabic_patient_summary,
+                issued_at=r.created_at,
+                expires_at=r.expires_at,
+                items=_items_from_models(r.items),
+                safety_alerts=alerts,
+            )
+        )
+    return result
+
+
 @app.get("/api/v1/rx/by-patient/{patient_id}", tags=["Phase 4: Digital Rx & Pharmacy"])
 def list_patient_prescriptions(patient_id: str, db: Session = Depends(get_db)) -> list[dict[str, Any]]:
     pid = _parse_uuid(patient_id, "patient_id")
@@ -1103,3 +1157,25 @@ def get_audit_logs(limit: int = 50, db: Session = Depends(get_db)) -> list[Audit
         )
         for r in rows
     ]
+
+
+# ---------------------------------------------------------------------------
+# Optional Single-Container Production SPA Serving (Fly.io Docker Build)
+# ---------------------------------------------------------------------------
+
+_STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+if (_STATIC_DIR / "assets").exists():
+    app.mount("/assets", StaticFiles(directory=str(_STATIC_DIR / "assets")), name="assets")
+
+
+@app.get("/{full_path:path}", include_in_schema=False)
+def serve_spa(full_path: str):
+    if full_path.startswith(("api/", "health", "docs", "redoc", "openapi.json")):
+        raise HTTPException(status_code=404, detail="Not found")
+    index_file = _STATIC_DIR / "index.html"
+    if not index_file.exists():
+        raise HTTPException(status_code=404, detail="Frontend bundle not found")
+    candidate = _STATIC_DIR / full_path
+    if full_path and candidate.is_file():
+        return FileResponse(candidate)
+    return FileResponse(index_file)
