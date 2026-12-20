@@ -22,8 +22,6 @@ AlertType = Literal["DRUG_INTERACTION", "ALLERGY_CONFLICT", "UNVERIFIED_DRUG", "
 
 
 class SoapNoteSchema(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
     subjective: str = Field(..., min_length=5)
     objective: str = Field(..., min_length=5)
     assessment: str = Field(..., min_length=5)
@@ -31,8 +29,6 @@ class SoapNoteSchema(BaseModel):
 
 
 class ICD11Code(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
     code: str = Field(..., pattern=r"^[A-Z0-9]{2,6}(\.[A-Z0-9]{1,3})?$")
     title_en: str = Field(..., min_length=2)
     title_ar: str = Field(..., min_length=2)
@@ -40,8 +36,6 @@ class ICD11Code(BaseModel):
 
 
 class PrescriptionItemInput(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
     name: str = Field(..., min_length=2, description="Spoken generic or Jordanian brand name")
     dosage: str = Field(..., min_length=1)
     frequency: str = Field(..., min_length=1)
@@ -77,8 +71,6 @@ class SafetyWarning(BaseModel):
 
 class ClinicalExtractionOutput(BaseModel):
     """Strict structured JSON schema enforced for Gemini 2.5 Flash extraction."""
-
-    model_config = ConfigDict(extra="forbid")
 
     chief_complaint_en: str = Field(..., min_length=2)
     chief_complaint_ar: str = Field(..., min_length=2)

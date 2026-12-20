@@ -263,10 +263,24 @@ class WaslAIPipeline:
             arabic_patient_summary=extraction.arabic_patient_summary,
         )
 
+    @staticmethod
+    def _strip_json_fences(raw_text: str | None) -> str:
+        text = (raw_text or "").strip()
+        if text.startswith("```"):
+            text = re.sub(r"^```(?:json)?\s*\r?\n?", "", text, flags=re.IGNORECASE)
+            text = re.sub(r"\r?\n?```\s*$", "", text)
+        return text.strip()
+
     async def _call_gemini_structured(
         self, normalized_text: str, patient_ctx: dict[str, Any]
     ) -> ClinicalExtractionOutput:
         client = genai.Client(api_key=settings.gemini_api_key)
+        schema_json = json.dumps(ClinicalExtractionOutput.model_json_schema(), ensure_ascii=False, indent=2)
+        system_instruction = (
+            f"{_SYSTEM_PROMPT}\n"
+            f"JSON Schema:\n{schema_json}\n\n"
+            "Return ONLY a valid JSON object matching this exact schema with no markdown code fences and no extra text."
+        )
         prompt = (
             f"سياق المريض (مجهول الهوية):\n"
             f"- الحساسيات المؤكدة: {', '.join(patient_ctx.get('confirmed_allergies', [])) or 'لا يوجد'}\n"
@@ -278,13 +292,13 @@ class WaslAIPipeline:
             model=settings.gemini_model,
             contents=prompt,
             config=genai_types.GenerateContentConfig(
-                system_instruction=_SYSTEM_PROMPT,
+                system_instruction=system_instruction,
                 temperature=0.1,
                 response_mime_type="application/json",
-                response_schema=ClinicalExtractionOutput,
             ),
         )
-        return ClinicalExtractionOutput.model_validate_json(response.text)
+        cleaned_json = self._strip_json_fences(response.text)
+        return ClinicalExtractionOutput.model_validate_json(cleaned_json)
 
     def _rule_based_extract(
         self, normalized_text: str, patient_ctx: dict[str, Any]
